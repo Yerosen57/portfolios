@@ -1,0 +1,1170 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soliyana Mekuriya | Portfolio</title>
+
+<style>
+:root {
+    --background: #BDC3C7;
+    --accent: #BDC3C7;
+    --dark: #5b6168;
+    --panel: #646a6e;
+    --white: #FFFFFF;
+    --muted: #C1C5C8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--background);
+    color: white;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* OUTER BACKGROUND */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        linear-gradient(135deg, transparent 45%, rgba(255,255,255,.12) 45.2%, transparent 45.5%),
+        linear-gradient(315deg, transparent 60%, rgba(0,0,0,.07) 60.2%, transparent 60.5%);
+    pointer-events: none;
+}
+
+/* MAIN FRAME */
+
+.page-frame {
+    position: relative;
+    z-index: 1;
+    width: min(1380px, 92%);
+    margin: 4vh auto;
+    min-height: 90vh;
+    background: var(--dark);
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0 25px 90px rgba(0,0,0,.25);
+}
+
+/* NEW INTERACTIVE GRID BACKGROUND */
+
+#interactiveGrid {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.page-frame > *:not(#interactiveGrid) {
+    position: relative;
+    z-index: 2;
+}
+
+/* NAVIGATION */
+
+header {
+    min-height: 100px;
+    padding: 25px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    border-bottom: 1px solid rgba(255,255,255,.06);
+}
+
+.logo {
+    text-decoration: none;
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: white;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(18px, 3.5vw, 48px);
+}
+
+nav a {
+    text-decoration: none;
+    color: white;
+    opacity: .65;
+    font-size: 14px;
+    transition: .3s;
+}
+
+nav a:hover,
+nav a.active {
+    color: var(--accent);
+    opacity: 1;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 670px;
+    padding: 65px 5% 55px;
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    align-items: center;
+    gap: 30px;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 3;
+}
+
+.intro {
+    font-size: 18px;
+    color: white;
+    opacity: .65;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 5vw, 66px);
+    line-height: 1.15;
+    margin-bottom: 8px;
+    font-weight: 750;
+    color: white;
+}
+
+.hero h1 span {
+    color: var(--accent);
+}
+
+.hero h2 {
+    font-size: clamp(28px, 4vw, 46px);
+    color: white;
+    margin: 17px 0 24px;
+    font-weight: 700;
+}
+
+.hero-description {
+    max-width: 460px;
+    color: white;
+    opacity: .7;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+/* PROFILE */
+
+.hero-visual {
+    min-height: 490px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.portrait-circle {
+    position: absolute;
+    width: min(95%, 440px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, #414649 0%, #282D30 70%, #1A1D1F 100%);
+    border: 1px solid rgba(255,255,255,.1);
+    box-shadow: 0 0 75px rgba(189,195,199,.09);
+}
+
+.portrait-circle::after {
+    content: "";
+    position: absolute;
+    inset: -16px;
+    border: 1px solid rgba(189,195,199,.22);
+    border-radius: 50%;
+}
+
+.portrait-image {
+    position: absolute;
+    bottom: 0;
+    height: 100%;
+    width: 100%;
+    z-index: 2;
+    display: flex;
+    align-items: end;
+    justify-content: center;
+}
+
+.portrait-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: bottom center;
+    filter: grayscale(100%);
+    transition: .5s;
+}
+
+.portrait-image img:hover {
+    filter: grayscale(30%);
+}
+
+.image-caption {
+    position: absolute;
+    bottom: 18px;
+    right: 0;
+    background: var(--accent);
+    color: #151719;
+    padding: 12px 19px;
+    z-index: 3;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 800;
+}
+
+/* DETAILS */
+
+.details {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background: rgba(255,255,255,.055);
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 10px;
+    margin-top: 55px;
+    max-width: 570px;
+    padding: 20px 10px;
+    backdrop-filter: blur(8px);
+}
+
+.detail {
+    padding: 4px 15px;
+    border-right: 1px solid rgba(255,255,255,.15);
+}
+
+.detail:last-child {
+    border-right: none;
+}
+
+.detail strong {
+    display: block;
+    font-size: 17px;
+    color: var(--accent);
+    margin-bottom: 8px;
+}
+
+.detail span {
+    color: white;
+    opacity: .8;
+    font-size: 12px;
+}
+
+/* GENERAL SECTIONS */
+
+.content-section {
+    padding: 95px 7%;
+    border-top: 1px solid rgba(255,255,255,.07);
+}
+
+.section-label {
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.section-title {
+    font-size: 40px;
+    color: white;
+    margin: 13px 0 35px;
+}
+
+.section-title span {
+    color: var(--accent);
+}
+
+/* ABOUT */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.about-decoration {
+    min-height: 260px;
+    background: linear-gradient(145deg, #42484C, #202426);
+    border: 1px solid rgba(189,195,199,.2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.about-decoration::before,
+.about-decoration::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(189,195,199,.2);
+    transform: rotate(45deg);
+}
+
+.about-decoration::before {
+    width: 180px;
+    height: 180px;
+}
+
+.about-decoration::after {
+    width: 130px;
+    height: 130px;
+}
+
+.about-decoration span {
+    font-size: 75px;
+    color: white;
+    font-weight: 900;
+    z-index: 1;
+}
+
+.about-text {
+    color: white;
+    opacity: .72;
+    font-size: 15px;
+    line-height: 2;
+    max-width: 600px;
+}
+
+/* SKILLS */
+
+.skills-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 40px;
+}
+
+.skill {
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(255,255,255,.15);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.skill h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: white;
+}
+
+.skill span {
+    color: var(--accent);
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+/* PROJECT */
+
+.project-card {
+    display: grid;
+    grid-template-columns: 1.3fr .7fr;
+    gap: 40px;
+    align-items: center;
+    background: #1D2022;
+    border: 1px solid rgba(189,195,199,.17);
+    padding: 20px;
+    border-radius: 12px;
+    transition: .3s;
+}
+
+.project-card:hover {
+    border-color: rgba(189,195,199,.5);
+    transform: translateY(-4px);
+}
+
+.project-image {
+    height: 320px;
+    background: #292D30;
+    overflow: hidden;
+    border-radius: 6px;
+}
+
+.project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: .5s;
+}
+
+.project-card:hover .project-image img {
+    transform: scale(1.035);
+}
+
+.project-info small {
+    color: var(--accent);
+    letter-spacing: 2px;
+    font-size: 11px;
+}
+
+.project-info h3 {
+    color: white;
+    font-size: 28px;
+    margin: 17px 0;
+}
+
+.project-info p {
+    color: white;
+    opacity: .7;
+    line-height: 1.9;
+    font-size: 14px;
+}
+
+/* CONTACT */
+
+.contact-section {
+    text-align: center;
+    padding: 100px 7%;
+    border-top: 1px solid rgba(255,255,255,.07);
+}
+
+.contact-section h2 {
+    font-size: clamp(35px, 5vw, 55px);
+    color: white;
+    margin: 15px 0;
+}
+
+.contact-section h2 span {
+    color: var(--accent);
+}
+
+.contact-section p {
+    color: white;
+    opacity: .7;
+    line-height: 1.8;
+    margin-bottom: 28px;
+}
+
+.contact-button {
+    padding: 14px 28px;
+    background: var(--accent);
+    color: #151719;
+    border: none;
+    border-radius: 6px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.contact-button:hover {
+    background: white;
+    transform: translateY(-3px);
+}
+
+/* FOOTER */
+
+footer {
+    border-top: 1px solid rgba(255,255,255,.08);
+    padding: 23px;
+    text-align: center;
+    color: white;
+    opacity: .55;
+    font-size: 12px;
+}
+
+/* CONTACT MODAL */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.8);
+    z-index: 100;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background: #1D2022;
+    border: 1px solid rgba(189,195,199,.3);
+    border-radius: 12px;
+    padding: 35px;
+    width: 100%;
+    max-width: 440px;
+    position: relative;
+    color: white;
+}
+
+.modal-content h2 {
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.modal-email {
+    color: var(--accent);
+    font-size: 13px;
+    margin-bottom: 24px;
+    word-break: break-word;
+}
+
+.close {
+    position: absolute;
+    top: 13px;
+    right: 19px;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+form input,
+form textarea {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 14px;
+    background: #111315;
+    border: 1px solid #383D40;
+    border-radius: 5px;
+    outline: none;
+    color: white;
+    font-size: 14px;
+}
+
+form input:focus,
+form textarea:focus {
+    border-color: var(--accent);
+}
+
+form textarea {
+    height: 120px;
+    resize: vertical;
+}
+
+#formResponse {
+    font-size: 13px;
+    line-height: 1.5;
+    margin-top: 14px;
+    font-weight: bold;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 950px) {
+    .hero {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .hero h1 {
+        font-size: 43px;
+    }
+
+    .details {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px 0;
+    }
+
+    .detail:nth-child(2) {
+        border-right: none;
+    }
+
+    .project-card {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 700px) {
+    .page-frame {
+        width: 94%;
+        margin: 3vh auto;
+        border-radius: 16px;
+    }
+
+    header {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 22px 15px;
+    }
+
+    .logo {
+        width: 100%;
+        text-align: center;
+    }
+
+    nav {
+        gap: 16px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 50px 7%;
+        text-align: center;
+        gap: 20px;
+    }
+
+    .hero-visual {
+        grid-row: 1;
+        min-height: 350px;
+    }
+
+    .portrait-circle {
+        width: min(80%, 330px);
+    }
+
+    .hero-description {
+        margin: auto;
+    }
+
+    .details {
+        margin: 40px auto 0;
+        text-align: left;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .skills-container {
+        grid-template-columns: 1fr;
+    }
+
+    .content-section {
+        padding: 70px 7%;
+    }
+
+    .project-image {
+        height: 230px;
+    }
+
+    .contact-section {
+        padding: 75px 7%;
+    }
+}
+
+@media(max-width: 380px) {
+    .hero h1 {
+        font-size: 35px;
+    }
+
+    .hero h2 {
+        font-size: 27px;
+    }
+
+    .details {
+        padding: 15px 5px;
+    }
+
+    .detail {
+        padding: 5px 9px;
+    }
+
+    .detail span {
+        font-size: 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="page-frame">
+
+    <canvas id="interactiveGrid"></canvas>
+
+    <!-- NAVIGATION -->
+
+    <header>
+        <a href="#home" class="logo">S<span>.</span></a>
+
+        <nav>
+            <a href="#home" class="active">Home</a>
+            <a href="#about">About me</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Portfolio</a>
+            <a href="#contact">Contact me</a>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <p class="intro">Hi, I am</p>
+
+            <h1>
+                Soliyana
+                <span>Mekuriya</span>
+            </h1>
+
+            <h2>Web Designer</h2>
+
+            <p class="hero-description">
+                A creative learner passionate about designing
+                beautiful websites and exploring the world of
+                technology. I enjoy turning ideas into meaningful
+                digital experiences.
+            </p>
+
+            <div class="details">
+
+                <div class="detail">
+                    <strong>01</strong>
+                    <span>HTML</span>
+                </div>
+
+                <div class="detail">
+                    <strong>02</strong>
+                    <span>CSS</span>
+                </div>
+
+                <div class="detail">
+                    <strong>03</strong>
+                    <span>JavaScript</span>
+                </div>
+
+                <div class="detail">
+                    <strong>04</strong>
+                    <span>Bootstrap</span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- PROFILE -->
+
+        <div class="hero-visual">
+
+            <div class="portrait-circle"></div>
+
+            <div class="portrait-image">
+                <img src="images/soliyana.jpg"
+                     alt="Soliyana Mekuriya">
+            </div>
+
+            <div class="image-caption">
+                CREATIVE MINDS CREATE
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ABOUT -->
+
+    <section class="content-section" id="about">
+
+        <p class="section-label">01 — ABOUT ME</p>
+
+        <h2 class="section-title">
+            A little about <span>myself.</span>
+        </h2>
+
+        <div class="about-grid">
+
+            <div class="about-decoration">
+                <span>S.</span>
+            </div>
+
+            <p class="about-text">
+                My name is Soliyana Mekuriya. I enjoy creativity,
+                technology, and learning new things. I am interested
+                in web design and creating attractive, user-friendly
+                websites. I believe every project is an opportunity
+                to develop my skills, experiment with ideas, and
+                create something meaningful.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- SKILLS -->
+
+    <section class="content-section" id="skills">
+
+        <p class="section-label">02 — WHAT I KNOW</p>
+
+        <h2 class="section-title">
+            My <span>Skills.</span>
+        </h2>
+
+        <div class="skills-container">
+
+            <div class="skill">
+                <h3>HTML</h3>
+                <span>01</span>
+            </div>
+
+            <div class="skill">
+                <h3>CSS</h3>
+                <span>02</span>
+            </div>
+
+            <div class="skill">
+                <h3>JavaScript</h3>
+                <span>03</span>
+            </div>
+
+            <div class="skill">
+                <h3>Basic Bootstrap</h3>
+                <span>04</span>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- PORTFOLIO -->
+
+    <section class="content-section" id="projects">
+
+        <p class="section-label">03 — MY WORK</p>
+
+        <h2 class="section-title">
+            Featured <span>Project.</span>
+        </h2>
+
+        <div class="project-card">
+
+            <div class="project-image">
+                <img src="images/travel.webp"
+                     alt="Travel Landing Page">
+            </div>
+
+            <div class="project-info">
+
+                <small>WEB DESIGN / LANDING PAGE</small>
+
+                <h3>Travel Landing Page</h3>
+
+                <p>
+                    A travel website concept designed to introduce
+                    destinations through an attractive layout and
+                    an engaging browsing experience.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CONTACT -->
+
+    <section class="contact-section" id="contact">
+
+        <p class="section-label">04 — GET IN TOUCH</p>
+
+        <h2>
+            Let's create something
+            <span>great.</span>
+        </h2>
+
+        <p>
+            Have an idea, question, or project?
+            I'd love to hear from you.
+        </p>
+
+        <button class="contact-button" onclick="openModal()">
+            Contact Me ↗
+        </button>
+
+    </section>
+
+    <footer>
+        © 2026 Soliyana Mekuriya. All rights reserved.
+    </footer>
+
+</div>
+
+<!-- CONTACT POPUP -->
+
+<div class="modal" id="contactModal">
+
+    <div class="modal-content">
+
+        <button class="close" onclick="closeModal()">×</button>
+
+        <h2>Let's Talk.</h2>
+
+        <p class="modal-email">your-email@example.com</p>
+
+        <form id="contactForm">
+
+            <input type="text" id="name"
+                   placeholder="Your name" required>
+
+            <input type="email" id="email"
+                   placeholder="Your email" required>
+
+            <textarea id="message"
+                      placeholder="Write your message..."
+                      required></textarea>
+
+            <button type="submit" class="contact-button">
+                Send Message
+            </button>
+
+            <p id="formResponse" aria-live="polite"></p>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+
+/* CONTACT POPUP */
+
+const modal = document.getElementById("contactModal");
+
+function openModal() {
+    modal.classList.add("active");
+}
+
+function closeModal() {
+    modal.classList.remove("active");
+}
+
+modal.addEventListener("click", function(event) {
+    if (event.target === modal) {
+        closeModal();
+    }
+});
+
+/* CONTACT FORM */
+
+const contactForm = document.getElementById("contactForm");
+const formResponse = document.getElementById("formResponse");
+
+contactForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const message = document.getElementById("message").value.trim();
+
+    if (!name || !email || !message) {
+        formResponse.style.color = "#FF7777";
+        formResponse.textContent = "Please fill in all fields.";
+        return;
+    }
+
+    const subject = encodeURIComponent("Portfolio Contact Message");
+
+    const body = encodeURIComponent(
+        `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`
+    );
+
+    window.location.href =
+        `mailto:your-email@example.com?subject=${subject}&body=${body}`;
+
+    formResponse.style.color = "#BDC3C7";
+    formResponse.textContent = "Message sent successfully!";
+
+    contactForm.reset();
+
+});
+
+/* INTERACTIVE WAVE GRID */
+
+const canvas = document.getElementById("interactiveGrid");
+const ctx = canvas.getContext("2d");
+
+let mouse = {
+    x: -1000,
+    y: -1000
+};
+
+let animationTime = 0;
+
+function resizeCanvas() {
+    const frame = document.querySelector(".page-frame");
+    const rect = frame.getBoundingClientRect();
+
+    canvas.width = rect.width * window.devicePixelRatio;
+    canvas.height = rect.height * window.devicePixelRatio;
+
+    canvas.style.width = rect.width + "px";
+    canvas.style.height = rect.height + "px";
+
+    ctx.setTransform(
+        window.devicePixelRatio, 0,
+        0, window.devicePixelRatio,
+        0, 0
+    );
+}
+
+window.addEventListener("resize", resizeCanvas);
+
+window.addEventListener("mousemove", function(event) {
+
+    const rect = canvas.getBoundingClientRect();
+
+    mouse.x = event.clientX - rect.left;
+    mouse.y = event.clientY - rect.top;
+
+});
+
+window.addEventListener("mouseout", function(event) {
+    if (!event.relatedTarget) {
+        mouse.x = -1000;
+        mouse.y = -1000;
+    }
+});
+
+function drawGrid() {
+
+    const width = canvas.clientWidth;
+    const height = canvas.clientHeight;
+
+    ctx.clearRect(0, 0, width, height);
+
+    animationTime += 0.012;
+
+    const spacing = 38;
+    const influenceRadius = 190;
+
+    /* DRAW INTERACTIVE GRID LINES */
+
+    for (let x = 0; x <= width; x += spacing) {
+
+        ctx.beginPath();
+
+        for (let y = 0; y <= height; y += 8) {
+
+            const dx = x - mouse.x;
+            const dy = y - mouse.y;
+
+            const distance = Math.sqrt(dx * dx + dy * dy);
+
+            let displacement = 0;
+
+            if (distance < influenceRadius) {
+
+                const strength = 1 - distance / influenceRadius;
+
+                displacement =
+                    Math.sin(distance * .045 - animationTime * 4)
+                    * strength * 22;
+
+            }
+
+            const wave =
+                Math.sin(y * .012 + animationTime) * 2;
+
+            const finalX = x + displacement + wave;
+
+            if (y === 0) {
+                ctx.moveTo(finalX, y);
+            } else {
+                ctx.lineTo(finalX, y);
+            }
+
+        }
+
+        ctx.strokeStyle = "rgba(189,195,199,.075)";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+    }
+
+    for (let y = 0; y <= height; y += spacing) {
+
+        ctx.beginPath();
+
+        for (let x = 0; x <= width; x += 8) {
+
+            const dx = x - mouse.x;
+            const dy = y - mouse.y;
+
+            const distance = Math.sqrt(dx * dx + dy * dy);
+
+            let displacement = 0;
+
+            if (distance < influenceRadius) {
+
+                const strength = 1 - distance / influenceRadius;
+
+                displacement =
+                    Math.sin(distance * .045 - animationTime * 4)
+                    * strength * 22;
+
+            }
+
+            const wave =
+                Math.cos(x * .012 + animationTime) * 2;
+
+            const finalY = y + displacement + wave;
+
+            if (x === 0) {
+                ctx.moveTo(x, finalY);
+            } else {
+                ctx.lineTo(x, finalY);
+            }
+
+        }
+
+        ctx.strokeStyle = "rgba(189,195,199,.075)";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+    }
+
+    /* CURSOR AREA HIGHLIGHT */
+
+    if (mouse.x > 0 && mouse.y > 0 &&
+        mouse.x < width && mouse.y < height) {
+
+        const glow = ctx.createRadialGradient(
+            mouse.x, mouse.y, 0,
+            mouse.x, mouse.y, 190
+        );
+
+        glow.addColorStop(0, "rgba(189,195,199,.12)");
+        glow.addColorStop(1, "rgba(189,195,199,0)");
+
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, width, height);
+
+    }
+
+    requestAnimationFrame(drawGrid);
+
+}
+
+resizeCanvas();
+drawGrid();
+
+</script>
+
+</body>
+</html>
