@@ -3,6 +3,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Soliyana Mekuriya | Portfolio</title><style>
+
 :root {
     --background: #BDC3C7;
     --background-light: #D7DCDF;
@@ -36,9 +37,20 @@ body::before {
     inset: 0;
     pointer-events: none;
     z-index: 0;
+
     background:
-        linear-gradient(135deg, transparent 45%, rgba(0,0,0,.045) 45.2%, transparent 45.5%),
-        linear-gradient(315deg, transparent 60%, rgba(255,255,255,.18) 60.2%, transparent 60.5%);
+        linear-gradient(
+            135deg,
+            transparent 45%,
+            rgba(0,0,0,.045) 45.2%,
+            transparent 45.5%
+        ),
+        linear-gradient(
+            315deg,
+            transparent 60%,
+            rgba(255,255,255,.18) 60.2%,
+            transparent 60.5%
+        );
 }
 
 /* MAIN FRAME */
@@ -179,7 +191,15 @@ nav a.active {
     width: min(95%, 440px);
     aspect-ratio: 1;
     border-radius: 50%;
-    background: radial-gradient(circle, #E9ECEE 0%, #AEB7BD 70%, #89959C 100%);
+
+    background:
+        radial-gradient(
+            circle,
+            #E9ECEE 0%,
+            #AEB7BD 70%,
+            #89959C 100%
+        );
+
     border: 1px solid rgba(255,255,255,.65);
     box-shadow: 0 15px 60px rgba(48,58,65,.12);
 }
@@ -298,14 +318,24 @@ nav a.active {
 
 .about-decoration {
     min-height: 300px;
-    background: linear-gradient(145deg, #AEB7BD, #737F86);
+
+    background:
+        linear-gradient(
+            145deg,
+            #AEB7BD,
+            #737F86
+        );
+
     border: 1px solid rgba(255,255,255,.6);
     border-radius: 5px;
+
     display: flex;
     justify-content: center;
     align-items: center;
+
     position: relative;
     overflow: hidden;
+
     box-shadow: 0 15px 35px rgba(40,48,54,.1);
 }
 
@@ -352,9 +382,11 @@ nav a.active {
 .skill {
     padding: 20px 0;
     border-bottom: 1px solid var(--border);
+
     display: flex;
     justify-content: space-between;
     align-items: center;
+
     transition: .3s;
 }
 
@@ -381,11 +413,15 @@ nav a.active {
     grid-template-columns: 1.3fr .7fr;
     gap: 40px;
     align-items: center;
+
     background: rgba(255,255,255,.42);
     border: 1px solid rgba(255,255,255,.65);
+
     padding: 20px;
     border-radius: 12px;
+
     transition: .3s;
+
     box-shadow: 0 12px 35px rgba(40,48,54,.06);
 }
 
@@ -489,8 +525,10 @@ footer {
     inset: 0;
     background: rgba(20,25,29,.65);
     z-index: 100;
+
     justify-content: center;
     align-items: center;
+
     padding: 20px;
 }
 
@@ -538,9 +576,11 @@ form textarea {
     width: 100%;
     padding: 14px;
     margin-bottom: 14px;
+
     background: #F6F7F8;
     border: 1px solid #B5BEC4;
     border-radius: 5px;
+
     outline: none;
     color: var(--ink);
     font-size: 14px;
@@ -566,6 +606,7 @@ form textarea {
 /* RESPONSIVE */
 
 @media(max-width: 950px) {
+
     .hero {
         grid-template-columns: 1fr 1fr;
     }
@@ -589,6 +630,7 @@ form textarea {
 }
 
 @media(max-width: 700px) {
+
     .page-frame {
         width: 94%;
         margin: 3vh auto;
@@ -664,6 +706,7 @@ form textarea {
 }
 
 @media(max-width: 380px) {
+
     .hero h1 {
         font-size: 35px;
     }
@@ -686,17 +729,21 @@ form textarea {
 }
 
 @media(prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
+
+    *,
+    *::before,
+    *::after {
         scroll-behavior: auto !important;
-        animation-duration: .01ms !important;
         transition-duration: .01ms !important;
     }
 }
+
 </style></head><body><div class="page-frame"><canvas id="interactiveGrid"></canvas>
 
 <!-- NAVIGATION -->
 
 <header>
+
     <a href="#home" class="logo">S<span>.</span></a>
 
     <nav>
@@ -706,6 +753,7 @@ form textarea {
         <a href="#projects">Projects</a>
         <a href="#contact">Contact me</a>
     </nav>
+
 </header>
 
 <!-- HERO -->
@@ -763,8 +811,12 @@ form textarea {
         <div class="portrait-circle"></div>
 
         <div class="portrait-image">
-            <img src="images/soliyana.jpg"
-                 alt="Soliyana Mekuriya">
+
+            <img
+                src="images/soliyana.jpg"
+                alt="Soliyana Mekuriya"
+            >
+
         </div>
 
         <div class="image-caption">
@@ -840,7 +892,7 @@ form textarea {
 
 </section>
 
-<!-- PORTFOLIO -->
+<!-- PROJECTS -->
 
 <section class="content-section" id="projects">
 
@@ -853,8 +905,12 @@ form textarea {
     <div class="project-card">
 
         <div class="project-image">
-            <img src="images/travel.webp"
-                 alt="Travel Landing Page">
+
+            <img
+                src="images/travel.webp"
+                alt="Travel Landing Page"
+            >
+
         </div>
 
         <div class="project-info">
@@ -897,6 +953,8 @@ form textarea {
 
 </section>
 
+<!-- FOOTER -->
+
 <footer>
     © 2026 Soliyana Mekuriya. All rights reserved.
 </footer>
@@ -907,19 +965,31 @@ form textarea {
 
     <h2>Let's Talk.</h2>
 
-    <p class="modal-email">your-email@example.com</p>
+    <p class="modal-email">
+        your-email@example.com
+    </p>
 
     <form id="contactForm">
 
-        <input type="text" id="name"
-               placeholder="Your name" required>
+        <input
+            type="text"
+            id="name"
+            placeholder="Your name"
+            required
+        >
 
-        <input type="email" id="email"
-               placeholder="Your email" required>
+        <input
+            type="email"
+            id="email"
+            placeholder="Your email"
+            required
+        >
 
-        <textarea id="message"
-                  placeholder="Write your message..."
-                  required></textarea>
+        <textarea
+            id="message"
+            placeholder="Write your message..."
+            required
+        ></textarea>
 
         <button type="submit" class="contact-button">
             Send Message
@@ -933,7 +1003,9 @@ form textarea {
 
 </div><script>
 
-/* CONTACT POPUP */
+/* =================================
+   CONTACT POPUP
+================================= */
 
 const modal = document.getElementById("contactModal");
 
@@ -946,18 +1018,25 @@ function closeModal() {
 }
 
 modal.addEventListener("click", function(event) {
+
     if (event.target === modal) {
         closeModal();
     }
+
 });
 
 document.addEventListener("keydown", function(event) {
+
     if (event.key === "Escape") {
         closeModal();
     }
+
 });
 
-/* CONTACT FORM */
+
+/* =================================
+   CONTACT FORM
+================================= */
 
 const contactForm = document.getElementById("contactForm");
 const formResponse = document.getElementById("formResponse");
@@ -971,29 +1050,40 @@ contactForm.addEventListener("submit", function(event) {
     const message = document.getElementById("message").value.trim();
 
     if (!name || !email || !message) {
+
         formResponse.style.color = "#B52E2E";
         formResponse.textContent = "Please fill in all fields.";
+
         return;
     }
 
-    const subject = encodeURIComponent("Portfolio Contact Message");
+    const subject = encodeURIComponent(
+        "Portfolio Contact Message"
+    );
 
     const body = encodeURIComponent(
         `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`
     );
 
     formResponse.style.color = "#465158";
-    formResponse.textContent = "Opening your email application...";
+
+    formResponse.textContent =
+        "Opening your email application...";
 
     window.location.href =
         `mailto:your-email@example.com?subject=${subject}&body=${body}`;
 
 });
 
-/* INTERACTIVE WAVE GRID */
+
+/* =================================
+   INTERACTIVE CURSOR GRID
+================================= */
 
 const canvas = document.getElementById("interactiveGrid");
 const ctx = canvas.getContext("2d");
+
+const frame = document.querySelector(".page-frame");
 
 let mouse = {
     x: -1000,
@@ -1002,11 +1092,21 @@ let mouse = {
 
 let animationTime = 0;
 
+const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches;
+
+
+/* CANVAS SIZE */
+
 function resizeCanvas() {
 
-    const frame = document.querySelector(".page-frame");
     const rect = frame.getBoundingClientRect();
-    const dpr = window.devicePixelRatio || 1;
+
+    const dpr = Math.min(
+        window.devicePixelRatio || 1,
+        2
+    );
 
     canvas.width = rect.width * dpr;
     canvas.height = rect.height * dpr;
@@ -1014,26 +1114,67 @@ function resizeCanvas() {
     canvas.style.width = rect.width + "px";
     canvas.style.height = rect.height + "px";
 
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.setTransform(
+        dpr, 0,
+        0, dpr,
+        0, 0
+    );
+
 }
 
 window.addEventListener("resize", resizeCanvas);
 
-window.addEventListener("mousemove", function(event) {
+
+/* TRACK CURSOR */
+
+function updateMouse(event) {
 
     const rect = canvas.getBoundingClientRect();
 
     mouse.x = event.clientX - rect.left;
     mouse.y = event.clientY - rect.top;
 
+}
+
+window.addEventListener("pointermove", updateMouse);
+
+window.addEventListener("pointerleave", function() {
+
+    mouse.x = -1000;
+    mouse.y = -1000;
+
 });
 
-window.addEventListener("mouseout", function(event) {
-    if (!event.relatedTarget) {
-        mouse.x = -1000;
-        mouse.y = -1000;
+
+/* DISTORTION CALCULATION */
+
+function getDisplacement(x, y) {
+
+    const dx = x - mouse.x;
+    const dy = y - mouse.y;
+
+    const distance = Math.sqrt(
+        dx * dx + dy * dy
+    );
+
+    const influenceRadius = 230;
+
+    if (distance < influenceRadius) {
+
+        const strength = 1 - distance / influenceRadius;
+
+        return Math.sin(
+            distance * 0.045 - animationTime * 4
+        ) * strength * 38;
+
     }
-});
+
+    return 0;
+
+}
+
+
+/* DRAW GRID */
 
 function drawGrid() {
 
@@ -1042,10 +1183,11 @@ function drawGrid() {
 
     ctx.clearRect(0, 0, width, height);
 
-    animationTime += 0.012;
+    if (!reducedMotion) {
+        animationTime += 0.015;
+    }
 
     const spacing = 38;
-    const influenceRadius = 190;
 
     /* VERTICAL LINES */
 
@@ -1053,41 +1195,37 @@ function drawGrid() {
 
         ctx.beginPath();
 
-        for (let y = 0; y <= height; y += 8) {
+        for (let y = 0; y <= height; y += 6) {
 
-            const dx = x - mouse.x;
-            const dy = y - mouse.y;
+            const displacement = reducedMotion
+                ? 0
+                : getDisplacement(x, y);
 
-            const distance = Math.sqrt(dx * dx + dy * dy);
-
-            let displacement = 0;
-
-            if (distance < influenceRadius) {
-
-                const strength = 1 - distance / influenceRadius;
-
-                displacement =
-                    Math.sin(distance * .045 - animationTime * 4)
-                    * strength * 22;
-            }
-
-            const wave = Math.sin(y * .012 + animationTime) * 2;
+            const wave = reducedMotion
+                ? 0
+                : Math.sin(y * 0.012 + animationTime) * 2;
 
             const finalX = x + displacement + wave;
 
             if (y === 0) {
+
                 ctx.moveTo(finalX, y);
+
             } else {
+
                 ctx.lineTo(finalX, y);
+
             }
 
         }
 
-        ctx.strokeStyle = "rgba(50,60,67,.12)";
+        ctx.strokeStyle = "rgba(50,60,67,.16)";
         ctx.lineWidth = 1;
+
         ctx.stroke();
 
     }
+
 
     /* HORIZONTAL LINES */
 
@@ -1095,61 +1233,90 @@ function drawGrid() {
 
         ctx.beginPath();
 
-        for (let x = 0; x <= width; x += 8) {
+        for (let x = 0; x <= width; x += 6) {
 
-            const dx = x - mouse.x;
-            const dy = y - mouse.y;
+            const displacement = reducedMotion
+                ? 0
+                : getDisplacement(x, y);
 
-            const distance = Math.sqrt(dx * dx + dy * dy);
-
-            let displacement = 0;
-
-            if (distance < influenceRadius) {
-
-                const strength = 1 - distance / influenceRadius;
-
-                displacement =
-                    Math.sin(distance * .045 - animationTime * 4)
-                    * strength * 22;
-            }
-
-            const wave = Math.cos(x * .012 + animationTime) * 2;
+            const wave = reducedMotion
+                ? 0
+                : Math.cos(x * 0.012 + animationTime) * 2;
 
             const finalY = y + displacement + wave;
 
             if (x === 0) {
+
                 ctx.moveTo(x, finalY);
+
             } else {
+
                 ctx.lineTo(x, finalY);
+
             }
 
         }
 
-        ctx.strokeStyle = "rgba(50,60,67,.12)";
+        ctx.strokeStyle = "rgba(50,60,67,.16)";
         ctx.lineWidth = 1;
+
         ctx.stroke();
 
     }
 
-    /* CURSOR HIGHLIGHT */
 
-    if (mouse.x > 0 && mouse.y > 0 &&
-        mouse.x < width && mouse.y < height) {
+    /* CURSOR LIGHT */
+
+    if (
+        mouse.x > 0 &&
+        mouse.y > 0 &&
+        mouse.x < width &&
+        mouse.y < height
+    ) {
 
         const glow = ctx.createRadialGradient(
-            mouse.x, mouse.y, 0,
-            mouse.x, mouse.y, 190
+            mouse.x,
+            mouse.y,
+            0,
+            mouse.x,
+            mouse.y,
+            230
         );
 
-        glow.addColorStop(0, "rgba(255,255,255,.18)");
-        glow.addColorStop(1, "rgba(255,255,255,0)");
+        glow.addColorStop(
+            0,
+            "rgba(255,255,255,.35)"
+        );
+
+        glow.addColorStop(
+            0.4,
+            "rgba(255,255,255,.12)"
+        );
+
+        glow.addColorStop(
+            1,
+            "rgba(255,255,255,0)"
+        );
 
         ctx.fillStyle = glow;
-        ctx.fillRect(0, 0, width, height);
+
+        ctx.fillRect(
+            0,
+            0,
+            width,
+            height
+        );
+
     }
 
-    requestAnimationFrame(drawGrid);
+    if (!reducedMotion) {
+        requestAnimationFrame(drawGrid);
+    }
+
 }
+
+
+/* INITIALIZE */
 
 resizeCanvas();
 drawGrid();
